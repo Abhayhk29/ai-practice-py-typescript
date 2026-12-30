@@ -1,6 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
+from tool_manager import execute_tool
 
 load_dotenv()
 client = OpenAI(api_key=os.getenv("API_KEY"), base_url=os.getenv("BASE_URL"))
@@ -41,6 +42,12 @@ while True:
     if user_input.lower() in ["exit", "quit"]:
         print("Exiting the AI Assistant. Goodbye!")
         break
+
+    tool_result = execute_tool(user_input)
+
+    if tool_result is not None:
+        print(tool_result)
+        continue
 
     msg.append({"role": "user", "content": user_input})
     response = client.chat.completions.create(

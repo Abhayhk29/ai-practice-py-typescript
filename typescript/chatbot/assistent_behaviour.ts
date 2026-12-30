@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
+import { executeTool } from "./tool_manager.ts";
 
 dotenv.config();
 
@@ -52,6 +53,7 @@ async function main(): Promise<void> {
         console.log("Welcome to the AI Assistant!");
         console.log("=".repeat(50));
 
+
         const msg: ChatCompletionMessageParam[] = [
             { role: "system", content: roleContent },
         ];
@@ -66,6 +68,15 @@ async function main(): Promise<void> {
 
             if (!userInput.trim()) {
                 continue;
+            }
+
+            const toolExecutionResult = executeTool(userInput);
+            if(toolExecutionResult !== null) {
+                console.log("Tool executed successfully.    " + toolExecutionResult);
+                continue;
+      
+            } else {
+                console.log("No tool matched the input. Proceeding with AI Assistant.");
             }
 
             msg.push({ role: "user", content: userInput });

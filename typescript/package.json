@@ -10,7 +10,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "start": "node chatbot/assistent_behaviour.ts",
+    "start": "node chatbot/assistent_behaviour_with_file.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "echo \"Error: no test specified\" && exit 1"

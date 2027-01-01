@@ -1,3 +1,4 @@
+import fs from 'fs';
 
 function getCurrentTime(): string {
     const now = new Date();
@@ -20,4 +21,14 @@ function generateRandomPassword(length: number = 9): string {
     return password;
 }
 
-export { getCurrentTime, rollDice, generateRandomPassword };
+function readFileContent(filePath: string): string | null {
+    try {
+        const content = fs.readFileSync("chatbot/data/" + filePath, 'utf-8');
+        return content;
+    } catch (error) {
+        console.error(`Error reading file at ${filePath}:`, error);
+        return null;
+    }
+}
+
+export { getCurrentTime, rollDice, generateRandomPassword, readFileContent };

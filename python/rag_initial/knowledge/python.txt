@@ -1,0 +1,2 @@
+python is a higlr level language 
+mostly use in AI related work.

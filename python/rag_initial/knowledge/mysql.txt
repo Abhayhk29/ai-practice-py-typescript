@@ -1,0 +1,1 @@
+its a RDMS database. Ist best useful where we are using transaction property
